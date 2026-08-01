@@ -1,0 +1,309 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chethan G T — Full-Stack &amp; Unreal Engine Developer</title>
+<meta name="description" content="{{ profile.tagline }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'portfolio/css/style.css' %}">
+</head>
+<body>
+
+<div class="scanline-overlay" aria-hidden="true"></div>
+<div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="siteNav">
+  <a href="#top" class="nav__brand">
+    <span class="nav__brand-mark">CGT</span>
+    <span class="nav__brand-status"><span class="dot-live"></span>AVAILABLE FOR WORK</span>
+  </a>
+  <nav class="nav__links">
+    <a href="#about"><span class="nav__idx">01</span>About</a>
+    <a href="#skills"><span class="nav__idx">02</span>Skills</a>
+    <a href="#work"><span class="nav__idx">03</span>Work</a>
+    <a href="#experience"><span class="nav__idx">04</span>Experience</a>
+    <a href="#contact"><span class="nav__idx">05</span>Contact</a>
+  </nav>
+  <a href="#contact" class="btn btn--ghost nav__cta">Hire me</a>
+  <button class="nav__burger" id="navBurger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+</header>
+<div class="nav__mobile" id="navMobile">
+  <a href="#about">About</a>
+  <a href="#skills">Skills</a>
+  <a href="#work">Work</a>
+  <a href="#experience">Experience</a>
+  <a href="#contact">Contact</a>
+</div>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <canvas id="heroCanvas" class="hero__canvas"></canvas>
+  <div class="hero__vignette"></div>
+
+  <div class="hud-frame" aria-hidden="true">
+    <span class="hud-corner hud-corner--tl"></span>
+    <span class="hud-corner hud-corner--tr"></span>
+    <span class="hud-corner hud-corner--bl"></span>
+    <span class="hud-corner hud-corner--br"></span>
+    <span class="hud-readout hud-readout--tl">SYS.STATUS <b>ONLINE</b></span>
+    <span class="hud-readout hud-readout--tr" id="hudCoords">LAT 14.2251 · LON 76.4009</span>
+    <span class="hud-readout hud-readout--bl">CHITRADURGA, IN</span>
+    <span class="hud-readout hud-readout--br" id="hudClock">--:--:--</span>
+  </div>
+
+  <div class="hero__content">
+    <p class="eyebrow">SOFTWARE DEVELOPER &middot; FULL-STACK &amp; UNREAL ENGINE</p>
+    <h1 class="hero__title">
+      <span class="hero__title-line">Chethan</span>
+      <span class="hero__title-line hero__title-line--accent">G T</span>
+    </h1>
+    <p class="hero__tagline">{{ profile.tagline }}</p>
+    <div class="hero__actions">
+      <a href="#work" class="btn btn--solid">View the work<span class="btn__arrow">&rarr;</span></a>
+      <a href="{{ profile.resume_url }}" class="btn btn--outline" download>Download resume</a>
+    </div>
+    <div class="hero__scroll-cue" aria-hidden="true"><span></span>SCROLL</div>
+  </div>
+</section>
+
+<main>
+
+<!-- ============ STATS STRIP ============ -->
+<section class="stats-strip">
+  {% for s in stats %}
+  <div class="stat-cell">
+    <span class="stat-cell__value">{{ s.value }}</span>
+    <span class="stat-cell__label">{{ s.label }}</span>
+  </div>
+  {% endfor %}
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="section" id="about">
+  <div class="section__head">
+    <span class="section__idx">01</span>
+    <h2 class="section__title">About</h2>
+  </div>
+
+  <div class="about-grid">
+    <div class="about-portrait" id="aboutPortrait">
+      <div class="about-portrait__frame">
+        <img src="{% static 'portfolio/images/profile.jpg' %}" alt="Portrait of {{ profile.name }}">
+        <span class="about-portrait__tag">// {{ profile.role|upper }}</span>
+      </div>
+      <span class="hud-corner hud-corner--tl about-portrait__corner about-portrait__corner--tl"></span>
+      <span class="hud-corner hud-corner--br about-portrait__corner about-portrait__corner--br"></span>
+    </div>
+
+    <div class="about-copy">
+      <p class="about-copy__lead">{{ profile.summary }}</p>
+      <div class="about-facts">
+        <div class="about-fact">
+          <span class="about-fact__k">Based in</span>
+          <span class="about-fact__v">{{ profile.location }}</span>
+        </div>
+        <div class="about-fact">
+          <span class="about-fact__k">Focus</span>
+          <span class="about-fact__v">Django backends &middot; real-time systems &middot; Unreal Engine</span>
+        </div>
+        <div class="about-fact">
+          <span class="about-fact__k">Currently</span>
+          <span class="about-fact__v">Final-year CSE, SDM Institute of Technology</span>
+        </div>
+        <div class="about-fact">
+          <span class="about-fact__k">Working style</span>
+          <span class="about-fact__v">Independent or embedded in a team, deadline-driven</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SKILLS ============ -->
+<section class="section section--raised" id="skills">
+  <div class="section__head">
+    <span class="section__idx">02</span>
+    <h2 class="section__title">Toolkit</h2>
+  </div>
+
+  <div class="skills-grid">
+    {% for grp in skills %}
+    <div class="skill-group">
+      <h3 class="skill-group__title">{{ grp.group }}</h3>
+      <div class="skill-chips">
+        {% for item in grp.items %}
+        <span class="chip" style="--d: {{ forloop.counter0 }}">{{ item }}</span>
+        {% endfor %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- ============ WORK / PROJECTS ============ -->
+<section class="section" id="work">
+  <div class="section__head">
+    <span class="section__idx">03</span>
+    <h2 class="section__title">Selected builds</h2>
+    <p class="section__sub">Six shipped projects spanning full-stack web, IoT and Unreal Engine.</p>
+  </div>
+
+  <div class="project-grid">
+    {% for p in projects %}
+    <article class="project-card" data-tilt>
+      <span class="hud-corner hud-corner--tl project-card__corner project-card__corner--tl"></span>
+      <span class="hud-corner hud-corner--br project-card__corner project-card__corner--br"></span>
+      <div class="project-card__body">
+        <div class="project-card__top">
+          <span class="project-card__cat">{{ p.category }}</span>
+          <span class="project-card__idx">0{{ forloop.counter }}</span>
+        </div>
+        <h3 class="project-card__name">{{ p.name }}</h3>
+        <p class="project-card__summary">{{ p.summary }}</p>
+        <ul class="project-card__details">
+          {% for d in p.details %}
+          <li>{{ d }}</li>
+          {% endfor %}
+        </ul>
+        <div class="project-card__stack">
+          {% for t in p.stack %}<span>{{ t }}</span>{% endfor %}
+        </div>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- ============ EXPERIENCE ============ -->
+<section class="section section--raised" id="experience">
+  <div class="section__head">
+    <span class="section__idx">04</span>
+    <h2 class="section__title">Experience</h2>
+  </div>
+
+  <div class="timeline">
+    {% for e in experience %}
+    <div class="timeline-item">
+      <div class="timeline-item__rail">
+        <span class="timeline-item__node"></span>
+      </div>
+      <div class="timeline-item__body">
+        <span class="timeline-item__dates">{{ e.start }} &ndash; {{ e.end }}</span>
+        <h3 class="timeline-item__role">{{ e.role }}</h3>
+        <p class="timeline-item__org">{{ e.org }} &middot; {{ e.location }}</p>
+        <ul class="timeline-item__points">
+          {% for pt in e.points %}<li>{{ pt }}</li>{% endfor %}
+        </ul>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <div class="edu-cert-grid">
+    <div>
+      <h3 class="subsection-title">Education</h3>
+      <div class="edu-list">
+        {% for ed in education %}
+        <div class="edu-item">
+          <span class="edu-item__year">{{ ed.year }}</span>
+          <div>
+            <p class="edu-item__level">{{ ed.level }}</p>
+            <p class="edu-item__school">{{ ed.school }}</p>
+          </div>
+          <span class="edu-item__detail">{{ ed.detail }}</span>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div>
+      <h3 class="subsection-title">Certifications</h3>
+      <div class="cert-list">
+        {% for c in certifications %}
+        <div class="cert-item">
+          <span class="cert-item__mark">&#9679;</span>
+          <div>
+            <p class="cert-item__name">{{ c.name }}</p>
+            <p class="cert-item__meta">{{ c.org }} &middot; {{ c.date }}</p>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="section contact" id="contact">
+  <div class="section__head">
+    <span class="section__idx">05</span>
+    <h2 class="section__title">Let's build something</h2>
+    <p class="section__sub">Have a Django app, dashboard or game prototype in mind? Send the brief.</p>
+  </div>
+
+  <div class="contact-grid">
+    <div class="contact-info">
+      <a class="contact-info__row" href="mailto:{{ profile.email }}">
+        <span class="contact-info__k">Email</span>
+        <span class="contact-info__v">{{ profile.email }}</span>
+      </a>
+      <a class="contact-info__row" href="tel:{{ profile.phone }}">
+        <span class="contact-info__k">Phone</span>
+        <span class="contact-info__v">{{ profile.phone }}</span>
+      </a>
+      <div class="contact-info__row">
+        <span class="contact-info__k">Location</span>
+        <span class="contact-info__v">{{ profile.location }}</span>
+      </div>
+      <div class="contact-info__socials">
+        <a href="{{ profile.linkedin }}" target="_blank" rel="noopener">LinkedIn &rarr;</a>
+        <a href="{{ profile.github }}" target="_blank" rel="noopener">GitHub &rarr;</a>
+      </div>
+    </div>
+
+    <form class="contact-form" id="contactForm" novalidate>
+      {% csrf_token %}
+      <div class="form-row">
+        <label for="fname">Name</label>
+        <input type="text" id="fname" name="name" required autocomplete="name">
+      </div>
+      <div class="form-row">
+        <label for="femail">Email</label>
+        <input type="email" id="femail" name="email" required autocomplete="email">
+      </div>
+      <div class="form-row">
+        <label for="fproject">Project type</label>
+        <input type="text" id="fproject" name="project_type" placeholder="e.g. Django dashboard, Unreal prototype">
+      </div>
+      <div class="form-row">
+        <label for="fmessage">Message</label>
+        <textarea id="fmessage" name="message" rows="4" required></textarea>
+      </div>
+      <button type="submit" class="btn btn--solid contact-form__submit">
+        <span class="btn-label">Send message</span>
+        <span class="btn__arrow">&rarr;</span>
+      </button>
+      <p class="contact-form__status" id="formStatus" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <span>&copy; <span id="year"></span> Chethan G T. Built with Django.</span>
+  <a href="#top" class="footer__top">Back to top &uarr;</a>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+  window.CONTACT_URL = "{% url 'portfolio:contact_submit' %}";
+</script>
+<script src="{% static 'portfolio/js/main.js' %}"></script>
+</body>
+</html>
