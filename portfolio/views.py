@@ -8,144 +8,137 @@ from .models import ContactMessage
 
 PROFILE = {
     "name": "Chethan G T",
-    "role": "Full-Stack Developer & Unreal Engine Game Developer",
-    "tagline": "I build fast, real-time web systems and playable game worlds — from Django backends to 3D driving physics.",
+    "role": "Python Developer · Django Developer · Full Stack Developer",
+    "tagline": "I build full-stack Python & Django web applications, real-time IoT dashboards, and AI-ready data pipelines.",
     "location": "Chitradurga, Karnataka, India",
     "email": "chethangt04@gmail.com",
-    "phone": "+91 86605 22959",
-    "linkedin": "#",
-    "github": "#",
+    "phone": "+91 8660522959",
+    "linkedin": "https://www.linkedin.com/in/chethan-g-t-b94b132a8",
+    "github": "https://github.com/Jity02",
+    "portfolio": "https://chethangt.pythonanywhere.com",
     "resume_url": "/media/resume/Chethan_GT_Resume.pdf",
     "summary": (
-        "Software developer with hands-on experience across Python, Django, HTML, CSS, "
-        "JavaScript, SQL and C. I ship scalable full-stack web applications and "
-        "interactive Unreal Engine experiences, with a particular interest in "
-        "real-time systems — from live IoT dashboards to responsive game physics. "
-        "I learn new stacks quickly and work equally well solo or embedded in a team."
+        "Computer Science and Engineering graduate (2026) with hands-on experience in Python, Django and "
+        "full-stack web development, alongside professional experience in AI data quality and annotation. "
+        "Skilled in building web applications, database integration and testing, with strong problem-solving abilities."
     ),
 }
 
 EXPERIENCE = [
     {
+        "role": "Data Quality Analyst",
+        "org": "Human Archive Technologies Private Limited",
+        "location": "Bengaluru, Karnataka",
+        "start": "03 Aug 2026",
+        "end": "01 Dec 2026",
+        "points": [
+            "Performed quality checks on datasets, annotations and metadata used as AI training data.",
+            "Validated annotated data for accuracy and consistency against project-specific requirements.",
+        ],
+    },
+    {
         "role": "Software Development Intern",
         "org": "Apsis Solutions",
-        "location": "Bengaluru, Karnataka, India",
-        "start": "Feb 2026",
-        "end": "May 2026",
+        "location": "Bengaluru, Karnataka",
+        "start": "01 Feb 2026",
+        "end": "06 May 2026",
         "points": [
-            "Worked across Django/Python, MySQL, frontend technologies, manual testing, "
-            "Raspberry Pi and Unreal Engine on live production tasks.",
-            "Paired directly with industry engineers to ship real-world features, "
-            "trading feedback fast and iterating under deadline.",
+            "Built features for real-world projects using Python, Django and MySQL, with HTML, CSS and JavaScript frontends.",
+            "Performed manual testing to verify application functionality and report defects.",
+            "Gained hands-on exposure to Raspberry Pi hardware and Unreal Engine development under industry professionals.",
         ],
     },
 ]
 
 PROJECTS = [
     {
-        "id": "weather",
-        "name": "Weather Prediction Web App",
-        "category": "Web · Python",
-        "summary": "Real-time weather updates behind a clean, responsive interface.",
+        "id": "parking",
+        "name": "Smart Parking System",
+        "category": "Web Application · Embedded Systems",
+        "summary": "Real-time parking availability powered by an embedded sensor network and low-latency web telemetry.",
         "details": [
-            "Built with Python to serve live weather data through a user-friendly UI.",
-            "Responsive front end in HTML, CSS and JavaScript, tuned across devices.",
-            "Version-controlled with Git for clean, collaborative iteration.",
+            "Integrated a web app with a real-time embedded system, using MQTT and WebSockets for low-latency data transfer.",
+            "Designed dynamic dashboards that display live parking-slot status without page refresh.",
         ],
-        "stack": ["Python", "HTML", "CSS", "JavaScript", "Git"],
-    },
-    {
-        "id": "foodshare",
-        "name": "Food Donation & Redistribution Platform",
-        "category": "Full-Stack · MERN + ML",
-        "summary": "Connects donors with recipients for efficient, low-waste food distribution.",
-        "details": [
-            "Full MERN stack app paired with Python-based ML models for matching.",
-            "Responsive React front end for donors, recipients and coordinators.",
-            "Node.js + Express backend handling data processing and API integration.",
-        ],
-        "stack": ["React", "Node.js", "Express", "Python", "MongoDB"],
+        "stack": ["Web Application", "Embedded Systems", "MQTT", "WebSockets"],
     },
     {
         "id": "jobportal",
         "name": "Job Portal Web Application",
-        "category": "Full-Stack · Django",
-        "summary": "Connects job seekers with employers through dynamic listings and applications.",
+        "category": "Full-Stack · Python & Django",
+        "summary": "End-to-end portal for job listings, user registration, and application management.",
         "details": [
-            "Full-stack build in Python and Django end to end.",
-            "Dynamic job listings, registration and application management flows.",
-            "Owned requirements gathering, testing and documentation.",
+            "Developed a full-stack portal for job listings, user registration and application management.",
+            "Participated in requirements gathering, testing and documentation for smooth development and deployment.",
         ],
-        "stack": ["Python", "Django", "SQL", "HTML/CSS"],
+        "stack": ["Python", "Django", "HTML", "CSS", "JavaScript"],
     },
     {
-        "id": "ecommerce",
-        "name": "E-Commerce Web Application",
-        "category": "Full-Stack · Django",
-        "summary": "Product browsing and order management with an admin control center.",
+        "id": "foodshare",
+        "name": "Food Donation and Redistribution Platform",
+        "category": "Full-Stack · React + Python (ML)",
+        "summary": "Connects food donors with recipients for efficient food distribution.",
         "details": [
-            "User authentication, cart, dynamic pricing and order tracking.",
-            "Admin dashboard for inventory management and user administration.",
-            "Built for clarity — every order status visible at a glance.",
+            "Developed a web application connecting food donors with recipients for efficient food distribution.",
+            "Built responsive React interfaces and integrated Python-based ML models for data processing.",
         ],
-        "stack": ["Python", "Django", "SQL", "JavaScript"],
-    },
-    {
-        "id": "parking",
-        "name": "Smart Parking System",
-        "category": "IoT · Real-Time",
-        "summary": "Live parking availability powered by an embedded sensor network.",
-        "details": [
-            "Real-time comms over MQTT and WebSockets between hardware and the web app.",
-            "Dashboard reflects live slot status with zero page refresh.",
-            "Bridges embedded hardware (Raspberry Pi) with a responsive web layer.",
-        ],
-        "stack": ["Raspberry Pi", "MQTT", "WebSockets", "JavaScript"],
+        "stack": ["React", "HTML", "CSS", "JavaScript", "Python (ML)"],
     },
     {
         "id": "carrace",
         "name": "Car Race Game",
-        "category": "Unreal Engine · Game Dev",
-        "summary": "An interactive racer built around realistic vehicle physics.",
+        "category": "Unreal Engine · 3D Physics",
+        "summary": "Interactive 3D racing experience with realistic vehicle physics and multi-biome tracks.",
         "details": [
-            "Acceleration, braking and steering dynamics tuned for feel, not just function.",
-            "Multiple camera perspectives for a more cinematic driving experience.",
-            "Forest, snow, desert and city environments for varied gameplay.",
+            "Built realistic vehicle physics: acceleration, braking, steering dynamics and multiple camera perspectives.",
+            "Designed forest, snow, desert and city environments for varied gameplay scenarios.",
         ],
-        "stack": ["Unreal Engine", "C++/Blueprints", "3D Physics"],
+        "stack": ["Unreal Engine"],
     },
 ]
 
 SKILLS = [
     {
-        "group": "Languages & Frameworks",
-        "items": ["Python", "Django", "JavaScript", "HTML", "CSS", "C", "React", "Node.js"],
+        "group": "Programming Languages",
+        "items": ["Python", "JavaScript", "C", "SQL"],
     },
     {
-        "group": "Systems & Tools",
-        "items": ["MySQL", "Git", "Raspberry Pi", "MQTT", "WebSockets", "Unreal Engine"],
+        "group": "Frameworks & Libraries",
+        "items": ["Django", "React"],
     },
     {
-        "group": "Practice",
-        "items": ["Problem Solving", "Requirement Gathering", "Manual Testing", "Deadline Adherence"],
+        "group": "Frontend Technologies",
+        "items": ["HTML", "CSS", "Responsive Web Design"],
+    },
+    {
+        "group": "Databases",
+        "items": ["MySQL"],
+    },
+    {
+        "group": "Tools & Technologies",
+        "items": ["Git", "Unreal Engine", "Raspberry Pi", "MQTT", "WebSockets"],
+    },
+    {
+        "group": "Other Technical Skills",
+        "items": ["Manual Testing", "Data Annotation", "Data Quality Assurance", "Requirement Gathering"],
     },
 ]
 
 EDUCATION = [
     {
-        "level": "Bachelor of Engineering — Computer Science & Engineering",
+        "level": "Bachelor of Engineering – Computer Science and Engineering",
         "school": "SDM Institute of Technology, Ujire",
-        "detail": "CGPA 8.8",
-        "year": "2026",
+        "detail": "CGPA: 8.8/10",
+        "year": "2022 – 2026",
     },
     {
-        "level": "12th Grade (PCMC)",
+        "level": "12th Grade – PUC",
         "school": "SRS PU College, Bel-Bang Road, Challakere, Chitradurga",
         "detail": "90.8%",
         "year": "2022",
     },
     {
-        "level": "10th Grade",
+        "level": "10th Grade – SSLC",
         "school": "J.M. Choudary English Medium High School",
         "detail": "93.8%",
         "year": "2020",
@@ -155,19 +148,15 @@ EDUCATION = [
 CERTIFICATIONS = [
     {"name": "Web Development using Django", "org": "Apsis Solutions", "date": "May 2026"},
     {"name": "Blockchain", "org": "Infosys", "date": "Apr 2025"},
-    {"name": "Full Stack Development Using React JS", "org": "Codelab Systems", "date": "Oct 2024"},
-    {"name": "The Complete Web Development Training Course", "org": "Infosys", "date": "Nov 2024"},
     {"name": "Database and SQL", "org": "Infosys", "date": "Jun 2024"},
     {"name": "Connect and Protect: Networks and Network Security", "org": "Google", "date": "Mar 2024"},
-    {"name": "Play It Safe: Manage Security Risks", "org": "Google", "date": "Mar 2024"},
-    {"name": "Foundations of Cybersecurity", "org": "Tata Consultancy Services", "date": "Jan 2024"},
 ]
 
 STATS = [
-    {"value": "6+", "label": "Shipped projects"},
-    {"value": "8", "label": "Certifications"},
-    {"value": "8.8", "label": "CGPA"},
-    {"value": "3", "label": "Months live at Apsis Solutions"},
+    {"value": "4", "label": "Featured projects"},
+    {"value": "4", "label": "Certifications"},
+    {"value": "8.8", "label": "B.E. CGPA (out of 10)"},
+    {"value": "7+", "label": "Months industry experience"},
 ]
 
 
