@@ -1,10 +1,28 @@
+import hashlib
 import json
+from pathlib import Path
 
+from django.conf import settings
 from django.http import JsonResponse
 from django.shortcuts import render
 from django.views.decorators.http import require_POST
 
 from .models import ContactMessage
+
+
+def _compute_asset_version():
+    """Return a short hash of portfolio CSS/JS so mobile/CDN caches bust on deploy."""
+    h = hashlib.sha1()
+    static_dir = Path(settings.BASE_DIR) / "portfolio" / "static" / "portfolio"
+    for rel in ("css/style.css", "js/main.js"):
+        p = static_dir / rel
+        if p.is_file():
+            h.update(p.read_bytes())
+    digest = h.hexdigest()[:8]
+    return digest or "20261213"
+
+
+ASSET_VERSION = _compute_asset_version()
 
 PROFILE = {
     "name": "Chethan G T",
@@ -169,6 +187,7 @@ def home(request):
         "education": EDUCATION,
         "certifications": CERTIFICATIONS,
         "stats": STATS,
+        "asset_v": ASSET_VERSION,
     }
     return render(request, "portfolio/index.html", context)
 

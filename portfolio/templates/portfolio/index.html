@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{% static 'portfolio/css/style.css' %}">
+<link rel="stylesheet" href="{% static 'portfolio/css/style.css' %}?v={{ asset_v }}">
 </head>
 <body>
 
@@ -46,7 +46,7 @@
     <a href="#contact" data-nav="contact"><span class="nav__idx">05</span>Contact</a>
   </nav>
   <a href="#contact" class="btn btn--ghost nav__cta" data-magnetic>Hire me</a>
-  <button class="nav__burger" id="navBurger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+  <button class="nav__burger" id="navBurger" aria-label="Toggle menu" aria-expanded="false" aria-controls="navMobile"><span></span><span></span><span></span></button>
 </header>
 <div class="nav__mobile" id="navMobile">
   <a href="#about">About</a>
@@ -66,10 +66,14 @@
     <span class="hud-corner hud-corner--tr"></span>
     <span class="hud-corner hud-corner--bl"></span>
     <span class="hud-corner hud-corner--br"></span>
-    <span class="hud-readout hud-readout--tl">SYS.STATUS <b>ONLINE</b> &middot; <span id="hudDepth">DEPTH 000%</span></span>
-    <span class="hud-readout hud-readout--tr" id="hudCoords">LAT 14.2251 &middot; LON 76.4009</span>
-    <span class="hud-readout hud-readout--bl">CHITRADURGA, IN &middot; <span id="hudVelocity">VEL 0.00</span></span>
-    <span class="hud-readout hud-readout--br" id="hudClock">--:--:--</span>
+    <div class="hud-bar hud-bar--top">
+      <span class="hud-readout hud-readout--tl">SYS.STATUS <b>ONLINE</b> &middot; <span id="hudDepth">DEPTH 000%</span></span>
+      <span class="hud-readout hud-readout--tr" id="hudCoords">LAT 14.2251 &middot; LON 76.4009</span>
+    </div>
+    <div class="hud-bar hud-bar--bottom">
+      <span class="hud-readout hud-readout--bl">CHITRADURGA, IN &middot; <span id="hudVelocity">VEL 0.00</span></span>
+      <span class="hud-readout hud-readout--br" id="hudClock">--:--:--</span>
+    </div>
   </div>
 
   <div class="hero__content" id="heroContent">
@@ -323,6 +327,6 @@
 <script>
   window.CONTACT_URL = "{% url 'portfolio:contact_submit' %}";
 </script>
-<script src="{% static 'portfolio/js/main.js' %}"></script>
+<script src="{% static 'portfolio/js/main.js' %}?v={{ asset_v }}"></script>
 </body>
 </html>
